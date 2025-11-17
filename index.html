@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>TXTForge — Ultra TXT Combiner</title>
+<link rel="stylesheet" href="style.css" />
+<link rel="icon" href="logo.png" />
+</head>
+<body>
+<main class="app">
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.png" class="logo-img" alt="TXTForge logo">
+      <div class="brand-texts">
+        <h1 class="logo-text">TXTForge</h1>
+        <div class="tag">Ultra TXT Combiner</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button id="downloadBtn" class="icon-btn" title="Download Combined File" aria-label="Download">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </button>
+      <button id="clearBtn" class="icon-btn" title="Clear" aria-label="Clear">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" fill="none" stroke-width="2">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+          <path d="M10 11v6"/>
+          <path d="M14 11v6"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="dropper">
+    <div id="dropZone" class="dropzone" aria-label="Drop files here or click to upload">
+      <div class="drop-inner">
+        <div class="drop-illustration" aria-hidden="true">
+          <svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </div>
+        <div class="drop-texts">
+          <div class="drop-title">Drop two .txt files here</div>
+          <div class="drop-sub">Or click to open the picker<br><span class="muted">Supports large files (stream-friendly)</span></div>
+        </div>
+      </div>
+
+      <input id="fileInput" type="file" accept=".txt,text/plain" multiple />
+    </div>
+
+    <div class="file-cards" id="fileCards">
+      <div class="file-card card-empty" data-index="0">
+        <div class="card-label">File A</div>
+        <div class="card-meta muted">No file selected</div>
+      </div>
+      <div class="file-card card-empty" data-index="1">
+        <div class="card-label">File B</div>
+        <div class="card-meta muted">No file selected</div>
+      </div>
+    </div>
+
+    <div class="controls">
+      <label class="switch">
+        <input id="addNewline" type="checkbox" checked />
+        <span class="switch-slider"></span>
+        <span class="switch-label">Add newline between files</span>
+      </label>
+
+      <button id="combineBtn" class="primary">Combine</button>
+    </div>
+
+    <aside id="status" class="status">Ready — drop or select two files.</aside>
+  </section>
+
+  <footer class="foot">
+    <small>TXTForge — Modern dark glass UI with smooth transitions • Mobile + Desktop</small>
+  </footer>
+</main>
+
+<script src="app.js" defer></script>
+</body>
+</html>
